@@ -22,7 +22,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Europe/Madrid date +%H)" = "09" ]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.hora.outputs.ok == 'true'
       - name: Volver a publicar la web
         if: steps.hora.outputs.ok == 'true'
