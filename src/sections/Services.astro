@@ -112,20 +112,20 @@ const services = allServices[lang];
 <script>
   function init_services() {
     const service_nav = document.querySelectorAll("#service-nav > ul > li");
-    const services = document.querySelector("#services");
+    const services = document.querySelector<HTMLElement>("#services");
 
     if (!services) return;
 
-    const setActive = (ind) => {
+    const setActive = (ind: number) => {
       service_nav.forEach((el) => el.classList.remove("active"));
       service_nav[ind]?.classList.add("active");
     };
 
     // Mientras se desliza al servicio pulsado, no se cambia la pestaña marcada.
-    let target = null;
-    let release;
+    let target: number | null = null;
+    let release: ReturnType<typeof setTimeout> | undefined;
 
-    const show = (ind) => {
+    const show = (ind: number) => {
       setActive(ind);
       target = ind;
       clearTimeout(release);
@@ -143,7 +143,7 @@ const services = allServices[lang];
     });
 
     // Si se desliza el servicio con el dedo, se marca la pestaña correspondiente.
-    let timer;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     services.addEventListener("scroll", () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
