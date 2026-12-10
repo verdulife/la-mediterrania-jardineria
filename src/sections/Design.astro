@@ -11,8 +11,8 @@ const t = useTranslations(lang);
     <article
       class={`
       relative
-        flex aspect-[21/9] w-full flex-col items-center justify-center gap-6 rounded-2xl
-        bg-black bg-[url(/paisajismo.jpg)] bg-cover bg-center bg-no-repeat p-8 bg-blend-screen shadow-2xl shadow-black/40
+        flex w-full flex-col items-center justify-center gap-4 rounded-2xl lg:aspect-[21/9] lg:gap-6
+        bg-black bg-[url(/paisajismo.jpg)] bg-cover bg-center bg-no-repeat px-6 py-10 lg:p-8 bg-blend-screen shadow-2xl shadow-black/40
         before:absolute before:inset-0 before:bg-black/40 overflow-clip
       `}
     >
@@ -21,7 +21,7 @@ const t = useTranslations(lang);
       >
         {t("design.title.before")} <strong class="text-garden-300 font-semibold">{t("design.title.strong")}</strong> {t("design.title.after")}
       </h2>
-      <p class="z-10 max-w-4xl text-center text-lg font-medium text-white">
+      <p class="z-10 max-w-4xl text-center text-base font-medium text-white lg:text-lg">
         {t("design.text")}
       </p>
     </article>
