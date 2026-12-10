@@ -1,5 +1,62 @@
 ---
-import InProgress from "@/layouts/InProgress.astro";
+import Layout from "@/layouts/Layout.astro";
+import { formatDate, getPosts, isScheduled } from "@/lib/blog";
+
+const posts = await getPosts();
 ---
 
-<InProgress />
+<Layout
+  title="Blog de jardinería | Jardineria La Mediterrània"
+  description="Consejos de jardinería para jardines mediterráneos: poda, riego, césped, plagas y precios, explicados por jardineros de Sitges, Garraf y Penedès."
+>
+  <main class="flex w-full flex-col items-center px-4">
+    <section class="mt-40 w-full max-w-7xl lg:mt-48">
+      <p class="text-xl text-garden-800 lg:text-3xl">Blog</p>
+      <h1
+        class="mt-2 max-w-4xl font-serif text-5xl font-[350] text-garden-600 lg:text-7xl"
+      >
+        Consejos de jardinería para tu jardín mediterráneo
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg font-medium">
+        Respondemos a las preguntas que más nos hacéis: cuándo podar, cómo
+        regar, qué hacer cuando el césped amarillea o cuánto cuesta mantener un
+        jardín.
+      </p>
+    </section>
+
+    {
+      posts.length === 0 ? (
+        <p class="mt-16 w-full max-w-7xl text-lg font-medium">
+          Muy pronto publicaremos aquí nuestros primeros artículos.
+        </p>
+      ) : (
+        <ul class="mb-24 mt-16 grid w-full max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}`} class="group flex h-full flex-col">
+                <img
+                  src={post.data.image}
+                  alt={post.data.imageAlt}
+                  loading="lazy"
+                  class="aspect-[4/3] w-full rounded-xl object-cover shadow-2xl shadow-black/40 transition-transform group-hover:scale-[1.02]"
+                />
+                <p class="mt-5 text-sm font-semibold text-garden-700">
+                  {formatDate(post.data.date)}
+                  {isScheduled(post) && (
+                    <span class="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">
+                      Programado
+                    </span>
+                  )}
+                </p>
+                <h2 class="mt-2 text-2xl font-semibold group-hover:text-garden-700">
+                  {post.data.title}
+                </h2>
+                <p class="mt-2 text-smoke-600">{post.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </main>
+</Layout>

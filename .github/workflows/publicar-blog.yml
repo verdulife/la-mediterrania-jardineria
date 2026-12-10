@@ -1,0 +1,33 @@
+# Cada lunes a las 9:12 (hora de España) vuelve a publicar la web en Vercel
+# para que aparezca el artículo del blog programado para ese día.
+name: Publicar artículo del blog
+
+on:
+  schedule:
+    - cron: "12 7 * * 1" # 9:12 en horario de verano
+    - cron: "12 8 * * 1" # 9:12 en horario de invierno
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    if: github.repository == 'LaiaiRoc/la-mediterrania-jardineria'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar que son las 9 en España
+        id: hora
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Europe/Madrid date +%H)" = "09" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.hora.outputs.ok == 'true'
+      - name: Volver a publicar la web
+        if: steps.hora.outputs.ok == 'true'
+        run: |
+          git config user.name "LaiaiRoc"
+          git config user.email "188895471+LaiaiRoc@users.noreply.github.com"
+          git commit --allow-empty -m "Blog: publicación programada del lunes"
+          git push
