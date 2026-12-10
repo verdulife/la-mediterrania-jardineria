@@ -5,12 +5,12 @@ import Design from "@/sections/Design.astro";
 import Services from "@/sections/Services.astro";
 import Reviews from "@/sections/Reviews.astro";
 import Gallery from "@/sections/Gallery.astro";
+import { useTranslations } from "@/i18n";
+
+const t = useTranslations("en");
 ---
 
-<Layout
-  title="Jardineria La Mediterrània | Servicios de jardinería"
-  description="Jardinería La Mediterrània, tus jardineros en Sitges, Vilafranca, Ribes, Cunit y alrededores. Confía en nosotros para cuidar tu jardín con el mismo cariño y dedicación que hemos heredado generación tras generación."
->
+<Layout title={t("meta.title")} description={t("meta.description")}>
   <main class="flex w-full flex-col items-center">
     <Welcome />
     <Services />

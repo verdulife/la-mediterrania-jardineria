@@ -1,12 +1,16 @@
 ---
-import { reviews } from "@/lib/reviews";
+import { reviews as allReviews } from "@/lib/reviews";
+import { getLang, useTranslations } from "@/i18n";
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const reviews = allReviews[lang];
 ---
 
 <section
   class="mt-16 flex w-full flex-col items-center bg-garden-600 py-12 text-smoke-50 lg:mt-48 lg:py-32"
 >
   <h2 class="px-4 text-center font-serif text-3xl font-[350] text-garden-100">
-    Lo que opinan nuestros clientes
+    {t("reviews.title")}
   </h2>
 
   <div class="mt-12 flex w-full flex-col items-center justify-center">
@@ -24,12 +28,12 @@ import { reviews } from "@/lib/reviews";
     </ul>
 
     <a
-      href="  https://www.google.com/search?q=Jardineria%20La%20Mediterr%C3%A0nia%20Rese%C3%B1as&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2Nje3tLQwMjA1tzAxMTE0MDYx38DI-IpRxSuxKCUzL7UoM1HBJ1HBNzUlsyS1qOjwgjygQFBqcerhjYnFi1iJUgYAkacwtGgAAAA&rldimm=3779982057844410347&tbm=lcl&hl=es&sa=X&ved=0CBsQ9fQKKABqFwoTCIiDxuLPmIoDFQAAAAAdAAAAABAG&biw=1920&bih=965&dpr=1#lkt=LocalPoiReviews"
+      href={`https://www.google.com/search?q=Jardineria%20La%20Mediterr%C3%A0nia%20Rese%C3%B1as&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2Nje3tLQwMjA1tzAxMTE0MDYx38DI-IpRxSuxKCUzL7UoM1HBJ1HBNzUlsyS1qOjwgjygQFBqcerhjYnFi1iJUgYAkacwtGgAAAA&rldimm=3779982057844410347&tbm=lcl&hl=${lang}&sa=X&ved=0CBsQ9fQKKABqFwoTCIiDxuLPmIoDFQAAAAAdAAAAABAG&biw=1920&bih=965&dpr=1#lkt=LocalPoiReviews`}
       target="_blank"
       rel="noopener noreferrer"
       class="mt-10 flex items-center justify-between rounded-full bg-white px-4 py-2 text-lg text-smoke-950 transition-all lg:justify-center lg:text-center lg:hover:scale-110"
     >
-      Ver todas las reseñas
+      {t("reviews.cta")}
     </a>
   </div>
 </section>

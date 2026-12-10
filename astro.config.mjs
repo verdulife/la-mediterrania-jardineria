@@ -3,6 +3,6 @@ import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://www.lamediterraniajardineria.com",
+  site: "https://www.jardinerialamediterrania.com",
   integrations: [tailwind(), sitemap()]
 });

@@ -1,21 +1,22 @@
 ---
 import Isotype from "@/assets/Isotype.astro";
 
-const { pathname } = Astro.url;
-const isEn = pathname.includes("/en");
+import { alternatePath, getLang, localePath, useTranslations } from "@/i18n";
 
-console.log(isEn);
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const isEn = lang === "en";
+const switchHref = alternatePath(Astro.url, isEn ? "es" : "en");
 ---
 
 <header
   class="fixed left-0 top-0 z-50 flex w-full justify-center"
-  transition:persist
 >
   <nav
     class="flex w-full max-w-[1440px] items-center justify-between bg-white/50 px-8 py-4 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none"
   >
     <div class="flex flex-grow basis-0">
-      <a href="/"><Isotype class="w-8 text-garden-700" /></a>
+      <a href={localePath(lang, "/")} aria-label={t("nav.home")}><Isotype class="w-8 text-garden-700" /></a>
     </div>
 
     <ul
@@ -23,44 +24,47 @@ console.log(isEn);
     >
       <li class="flex">
         <a
-          href="/"
+          href={localePath(lang, "/")}
           class="w-full rounded-full px-8 py-1 text-center text-lg font-medium transition-all hover:bg-garden-600 hover:text-smoke-50"
         >
-          Inicio
+          {t("nav.home")}
         </a>
       </li>
 
       <li class="flex">
         <a
-          href="/#servicios"
+          href={localePath(lang, "/#servicios")}
           class="w-full rounded-full px-8 py-1 text-center text-lg font-medium transition-all hover:bg-garden-600 hover:text-smoke-50"
         >
-          Servicios
+          {t("nav.services")}
         </a>
       </li>
 
       <li class="flex">
         <a
-          href="/blog"
+          href={localePath(lang, "/blog")}
           class="w-full rounded-full px-8 py-1 text-center text-lg font-medium transition-all hover:bg-garden-600 hover:text-smoke-50"
         >
-          Blog
+          {t("nav.blog")}
         </a>
       </li>
 
       <li class="flex">
         <a
-          href="/contacto"
+          href={localePath(lang, "/contacto")}
           class="w-full rounded-full px-8 py-1 text-center text-lg font-medium transition-all hover:bg-garden-600 hover:text-smoke-50"
         >
-          Contacto
+          {t("nav.contact")}
         </a>
       </li>
     </ul>
 
     <div class="flex flex-grow basis-0 justify-end">
       <a
-        href={isEn ? "/" : "/en"}
+        href={switchHref}
+        hreflang={isEn ? "es" : "en"}
+        lang={isEn ? "es" : "en"}
+        aria-label={isEn ? "Ver la web en español" : "View the website in English"}
         class="rounded-full bg-garden-600 px-6 py-2 font-medium text-smoke-50 shadow-lg transition-transform hover:scale-110"
       >
         {isEn ? "ES" : "EN"}

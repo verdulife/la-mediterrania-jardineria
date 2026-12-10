@@ -1,32 +1,34 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { getLang, localePath, useTranslations } from "@/i18n";
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
 ---
 
-<Layout title="Contacto">
+<Layout title={t("wip.meta")} description={t("meta.description")}>
   <section
     class="flex w-full flex-col items-center justify-center px-4 py-48 lg:py-52"
   >
     <h1
       class="mt-8 max-w-3xl text-center font-serif text-4xl font-[350] text-garden-600 lg:text-8xl"
     >
-      En construcción
+      {t("wip.title")}
     </h1>
 
     <p class="mt-4 text-center text-lg font-medium">
-      Página en construcción, disculpe las molestias. Para más información
-      contacta con nosotros.
+      {t("wip.text")}
     </p>
 
     <div class="mt-10 flex gap-2">
       <a
         href="#contacto"
         class="rounded-full border-2 border-smoke-950 bg-smoke-950 px-6 py-2 font-semibold text-smoke-50 transition-transform hover:scale-110"
-        >Contacto</a
+        >{t("wip.contact")}</a
       >
       <a
-        href="/"
+        href={localePath(lang, "/")}
         class="rounded-full border-2 border-smoke-950 px-6 py-2 font-semibold transition-transform hover:scale-110"
-        >Inicio</a
+        >{t("wip.home")}</a
       >
     </div>
   </section>

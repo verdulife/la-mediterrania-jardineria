@@ -1,5 +1,8 @@
 ---
 import Logotype from "@/assets/Logotype.astro";
+import { getLang, useTranslations } from "@/i18n";
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <section class="mt-48 flex w-full max-w-7xl flex-col items-center px-4">
@@ -7,20 +10,20 @@ import Logotype from "@/assets/Logotype.astro";
   <h1
     class="mt-8 text-center font-serif text-5xl lg:text-7xl font-[350] text-garden-600"
   >
-    <span class="text-xl lg:text-3xl text-garden-800">Jardineros en Sitges</span>
+    <span class="text-xl lg:text-3xl text-garden-800">{t("welcome.kicker")}</span>
     <br />
-    Tu solución profesional para el cuidado de tu jardín
+    {t("welcome.title")}
   </h1>
 
   <div class="mt-32 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3 lg:gap-8">
     <img
       src="/jardineria-la-mediterrania-1.jpg"
-      alt="Jardinería La Mediterrània - Olivera"
+      alt={t("welcome.alt1")}
       class="aspect-[3/4] w-full rounded-xl object-cover shadow-2xl shadow-black/40"
     />
     <img
       src="/jardineria-la-mediterrania-2.jpg"
-      alt="Jardinería La Mediterrània - Cesped"
+      alt={t("welcome.alt2")}
       class="aspect-[3/4] w-full rounded-xl object-cover shadow-2xl shadow-black/40"
     />
 
@@ -28,24 +31,18 @@ import Logotype from "@/assets/Logotype.astro";
       class="col-span-2 flex flex-col items-start justify-center gap-8 lg:col-span-1"
     >
       <p class="text-lg font-medium">
-        Jardinería La Mediterrània, tus jardineros en Sitges, Vilafranca, Ribes,
-        Cunit y alrededores. Confía en nosotros para cuidar tu jardín con el
-        mismo cariño y dedicación que hemos heredado generación tras generación.
+        {t("welcome.p1")}
       </p>
 
       <p class="text-lg font-medium">
-        Nuestro legado comenzó en los campos de Valencia, donde nuestro abuelo
-        cultivaba con dedicación y respeto por la tierra. Hoy, combinamos su
-        sabiduría y las técnicas tradicionales con innovaciones para ofrecer un
-        servicio integral y adaptado a cada cliente en Garraf, Penedès y
-        Barcelona.
+        {t("welcome.p2")}
       </p>
 
       <a
         href="#servicios"
         class="rounded-full border-2 border-smoke-950 px-6 py-2 font-semibold transition-transform hover:scale-110"
       >
-        Servicios de jardinería
+        {t("welcome.cta")}
       </a>
     </div>
   </div>

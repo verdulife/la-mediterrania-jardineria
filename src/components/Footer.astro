@@ -1,6 +1,9 @@
 ---
 import Form from "@/components/Form.astro";
 import Logotype from "@/assets/Logotype.astro";
+import { getLang, useTranslations } from "@/i18n";
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
 
 const currentYear = new Date().getFullYear();
 ---
@@ -13,7 +16,7 @@ const currentYear = new Date().getFullYear();
   <div class="flex w-full max-w-7xl flex-wrap items-center justify-center lg:justify-between gap-y-4 border-t pt-12 border-smoke-900">
     <Logotype class="h-12" />
     <p class="text-smoke-300">
-      Todos los derechos reservados. {currentYear}/{currentYear + 1}
+      {t("footer.rights")} {currentYear}/{currentYear + 1}
     </p>
   </div>
 </footer>

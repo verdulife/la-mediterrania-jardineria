@@ -1,7 +1,13 @@
+---
+import { getLang, localePath, useTranslations } from "@/i18n";
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+---
+
 <section
   class="flex w-full max-w-7xl flex-col items-start justify-center gap-6 lg:items-center px-4 lg:px-0"
 >
-  <a href="/paisajismo-y-construccion-de-jardines" class="w-full">
+  <a href={localePath(lang, "/paisajismo-y-construccion-de-jardines")} class="w-full">
     <article
       class={`
       relative
@@ -13,14 +19,10 @@
       <h2
         class="z-10 max-w-3xl text-center text-2xl font-semibold text-white lg:text-5xl"
       >
-        También ofrecemos servicios de <strong class="text-garden-300 font-semibold">paisajismo</strong> y construcción de jardines.
+        {t("design.title.before")} <strong class="text-garden-300 font-semibold">{t("design.title.strong")}</strong> {t("design.title.after")}
       </h2>
       <p class="z-10 max-w-4xl text-center text-lg font-medium text-white">
-        Ofrecemos servicios de paisajismo y construcción de jardines a medida,
-        diseñados para reflejar tus gustos y sacar el máximo provecho de tu
-        espacio exterior. Nos encargamos de todo el proceso, desde la
-        planificación y el diseño hasta la ejecución, asegurando un resultado
-        impecable, funcional y en armonía con el entorno.
+        {t("design.text")}
       </p>
     </article>
   </a>
