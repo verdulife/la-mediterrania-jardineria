@@ -48,6 +48,7 @@ export const ui = {
     "welcome.cta": "Servicios de jardinería",
 
     "services.title": "Servicios de jardinería",
+    "services.more": "Ver más",
     "services.tab.maintenance": "Mantenimiento",
     "services.tab.tuneup": "Puesta a punto",
     "services.tab.lawn": "Instalación de cesped",
@@ -130,6 +131,7 @@ export const ui = {
     "welcome.cta": "Gardening services",
 
     "services.title": "Gardening services",
+    "services.more": "See more",
     "services.tab.maintenance": "Maintenance",
     "services.tab.tuneup": "Garden makeover",
     "services.tab.lawn": "Lawn installation",

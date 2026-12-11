@@ -50,7 +50,7 @@ const field =
       </div>
     </div>
 
-    <form id="cf" novalidate class="flex flex-col gap-6 rounded-[2rem] bg-garden-600 p-6 sm:p-10">
+    <form id="cf" novalidate data-texts={JSON.stringify(texts)} class="flex flex-col gap-6 rounded-[2rem] bg-garden-600 p-6 sm:p-10">
       <label class="font-semibold">{t("cf.name")}
         <input id="cf-name" autocomplete="name" placeholder={t("cf.name.ph")} class={field} />
       </label>
@@ -72,29 +72,42 @@ const field =
   </div>
 </section>
 
-<script define:vars={{ texts }}>
+<script>
   const WHATSAPP = "34633443103";
   const EMAIL = "jardineria.lamediterrania@gmail.com";
-  const f = document.getElementById("cf");
-  const err = document.getElementById("cf-err");
-  const val = (id) => document.getElementById(id).value.trim();
-  let via = "wa";
-  f.querySelectorAll("[data-via]").forEach((b) => b.addEventListener("click", () => (via = b.dataset.via)));
-  f.querySelectorAll("input,textarea").forEach((i) => i.addEventListener("input", () => (err.textContent = "")));
-  f.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = val("cf-name"), contact = val("cf-contact"), message = val("cf-message");
-    if (!name || !contact || !message) { err.textContent = texts.err; return; }
-    const txt = [`${texts.hello} ${name}.`, "", message, "", `${texts.reach} ${contact}`, "", texts.thanks].join("\n");
-    const a = document.createElement("a");
-    if (via === "wa") {
-      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
-      a.target = "_blank"; a.rel = "noopener";
-      err.textContent = "";
-    } else {
-      a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.subject)}&body=${encodeURIComponent(txt)}`;
-      err.textContent = texts.mailnote;
-    }
-    document.body.append(a); a.click(); a.remove();
-  });
+
+  function initContactForm() {
+    const f = document.getElementById("cf") as HTMLFormElement | null;
+    const err = document.getElementById("cf-err");
+    if (!f || !err || f.dataset.ready) return;
+    f.dataset.ready = "1";
+    const texts = JSON.parse(f.dataset.texts || "{}");
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+
+    const send = (via: string) => {
+      const name = val("cf-name"), contact = val("cf-contact"), message = val("cf-message");
+      if (!name || !contact || !message) {
+        err.textContent = texts.err;
+        (document.getElementById(!name ? "cf-name" : !contact ? "cf-contact" : "cf-message") as HTMLElement).focus();
+        return;
+      }
+      const txt = [`${texts.hello} ${name}.`, "", message, "", `${texts.reach} ${contact}`, "", texts.thanks].join("\n");
+      if (via === "wa") {
+        err.textContent = "";
+        const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
+        if (!window.open(url, "_blank", "noopener")) window.location.href = url;
+      } else {
+        err.textContent = texts.mailnote;
+        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.subject)}&body=${encodeURIComponent(txt)}`;
+      }
+    };
+
+    f.querySelectorAll<HTMLButtonElement>("[data-via]").forEach((b) =>
+      b.addEventListener("click", (e) => { e.preventDefault(); send(b.dataset.via || "wa"); }),
+    );
+    f.addEventListener("submit", (e) => { e.preventDefault(); send("wa"); });
+    f.querySelectorAll("input,textarea").forEach((i) => i.addEventListener("input", () => (err.textContent = "")));
+  }
+
+  document.addEventListener("astro:page-load", initContactForm);
 </script>

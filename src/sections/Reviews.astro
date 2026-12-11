@@ -49,29 +49,20 @@ const reviews = allReviews[lang];
 </style>
 
 <script>
-  function init_reviews() {
-    function autoPlay() {
-      const reviews = document.querySelector("#reviews");
+  let reviewsTimer: number | undefined;
 
-      if (!reviews) return;
-
-      if (reviews.scrollLeft >= reviews.scrollWidth - reviews.clientWidth) {
-        reviews.scrollTo({
-          left: 0,
-          behavior: "instant",
-        });
+  function initReviews() {
+    window.clearInterval(reviewsTimer);
+    const reviews = document.querySelector<HTMLElement>("#reviews");
+    if (!reviews) return;
+    reviewsTimer = window.setInterval(() => {
+      if (reviews.scrollLeft >= reviews.scrollWidth - reviews.clientWidth - 5) {
+        reviews.scrollTo({ left: 0, behavior: "smooth" });
       } else {
-        reviews.scrollBy({
-          left: 100,
-          behavior: "smooth",
-        });
+        reviews.scrollBy({ left: reviews.clientWidth, behavior: "smooth" });
       }
-    }
-
-    autoPlay();
-    setInterval(autoPlay, 5000);
+    }, 4000);
   }
 
-  init_reviews();
-  document.addEventListener("astro:after-swap", init_reviews);
+  document.addEventListener("astro:page-load", initReviews);
 </script>

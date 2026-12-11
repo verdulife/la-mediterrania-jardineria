@@ -69,7 +69,7 @@ const services = allServices[lang];
 
 <ul id="services" class="flex snap-x snap-mandatory overflow-x-auto">
   {
-    services.map(({ title, image1, image2, description }) => (
+    services.map(({ title, slug, image1, image2, description }) => (
       <li class="flex w-full shrink-0 snap-center justify-center px-4 lg:px-0">
         <article class="mb-16 mt-6 grid w-full max-w-7xl grid-cols-2 gap-4 lg:mb-24 lg:mt-10 lg:grid-cols-3 lg:gap-8">
           <img
@@ -86,6 +86,12 @@ const services = allServices[lang];
           <div class="col-span-2 flex flex-col items-start justify-center gap-6 rounded-2xl bg-garden-600 p-6 text-smoke-50 lg:col-span-1 lg:gap-8 lg:p-8">
             <h2 class="text-2xl font-medium">{title}</h2>
             <p>{description}</p>
+            <a
+              href={slug}
+              class="rounded-full bg-smoke-50 px-6 py-2 font-semibold text-smoke-950 transition-transform hover:scale-105"
+            >
+              {t("services.more")} →
+            </a>
           </div>
         </article>
       </li>
