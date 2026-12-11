@@ -38,7 +38,8 @@ export const ui = {
     "nav.contact": "Contacto",
 
     "welcome.kicker": "Jardineros en Sitges",
-    "welcome.title": "Tu solución profesional para el cuidado de tu jardín",
+    "welcome.title": "Tu solución profesional para",
+    "welcome.title2": "el cuidado de tu jardín",
     "welcome.alt1": "Jardinería La Mediterrània - Olivera",
     "welcome.alt2": "Jardinería La Mediterrània - Cesped",
     "welcome.p1":
@@ -121,7 +122,8 @@ export const ui = {
     "nav.contact": "Contact",
 
     "welcome.kicker": "Gardeners in Sitges",
-    "welcome.title": "Your professional solution for looking after your garden",
+    "welcome.title": "Your professional solution for",
+    "welcome.title2": "looking after your garden",
     "welcome.alt1": "Jardinería La Mediterrània - Olive tree",
     "welcome.alt2": "Jardinería La Mediterrània - Lawn",
     "welcome.p1":

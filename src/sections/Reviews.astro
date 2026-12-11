@@ -14,10 +14,11 @@ const reviews = allReviews[lang];
   </h2>
 
   <div class="mt-12 flex w-full flex-col items-center justify-center">
-    <ul id="reviews" class="flex w-full snap-x snap-mandatory overflow-x-auto">
+    <div id="reviews-window" class="w-full overflow-hidden">
+    <ul id="reviews" class="flex w-full transition-transform duration-700 ease-in-out">
       {
         reviews.map(({ user, review }) => (
-          <li class="flex w-full shrink-0 snap-center flex-col items-center justify-center gap-4 px-4">
+          <li class="flex w-full shrink-0 flex-col items-center justify-center gap-4 px-4">
             <span>{user}</span>
             <h3 class="w-full max-w-4xl text-center text-xl font-semibold lg:text-3xl">
               {review}
@@ -26,6 +27,7 @@ const reviews = allReviews[lang];
         ))
       }
     </ul>
+    </div>
 
     <a
       href={`https://www.google.com/search?q=Jardineria%20La%20Mediterr%C3%A0nia%20Rese%C3%B1as&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2Nje3tLQwMjA1tzAxMTE0MDYx38DI-IpRxSuxKCUzL7UoM1HBJ1HBNzUlsyS1qOjwgjygQFBqcerhjYnFi1iJUgYAkacwtGgAAAA&rldimm=3779982057844410347&tbm=lcl&hl=${lang}&sa=X&ved=0CBsQ9fQKKABqFwoTCIiDxuLPmIoDFQAAAAAdAAAAABAG&biw=1920&bih=965&dpr=1#lkt=LocalPoiReviews`}
@@ -53,15 +55,30 @@ const reviews = allReviews[lang];
 
   function initReviews() {
     window.clearInterval(reviewsTimer);
-    const reviews = document.querySelector<HTMLElement>("#reviews");
-    if (!reviews) return;
-    reviewsTimer = window.setInterval(() => {
-      if (reviews.scrollLeft >= reviews.scrollWidth - reviews.clientWidth - 5) {
-        reviews.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        reviews.scrollBy({ left: reviews.clientWidth, behavior: "smooth" });
-      }
-    }, 4000);
+    const win = document.getElementById("reviews-window");
+    const list = document.getElementById("reviews");
+    if (!win || !list) return;
+    const total = list.children.length;
+    let index = 0;
+    const show = (i: number) => {
+      index = (i + total) % total;
+      list.style.transform = `translateX(-${index * 100}%)`;
+    };
+    const restart = () => {
+      window.clearInterval(reviewsTimer);
+      reviewsTimer = window.setInterval(() => show(index + 1), 4000);
+    };
+
+    let startX = 0, startY = 0;
+    win.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+    win.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(index + (dx < 0 ? 1 : -1)); restart(); }
+    }, { passive: true });
+
+    show(0);
+    restart();
   }
 
   document.addEventListener("astro:page-load", initReviews);
