@@ -1,155 +1,100 @@
 ---
-import Whastapp from "@/assets/Whastapp.astro";
-import Mail from "@/assets/Mail.astro";
 import Instagram from "@/assets/Instagram.astro";
 import Tiktok from "@/assets/Tiktok.astro";
 import { getLang, useTranslations } from "@/i18n";
 const lang = getLang(Astro.url);
 const t = useTranslations(lang);
+const texts = {
+  err: t("cf.err"),
+  mailnote: t("cf.mailnote"),
+  hello: t("cf.hello"),
+  reach: t("cf.reach"),
+  thanks: t("cf.thanks"),
+  subject: t("cf.subject"),
+};
+const field =
+  "mt-2 w-full rounded-xl border-0 bg-garden-800/70 px-4 py-3 text-base font-normal text-smoke-50 placeholder-garden-200/80 outline-none transition focus:ring-2 focus:ring-garden-200";
 ---
 
 <section
   id="contacto"
-  class="flex w-full justify-center bg-smoke-950 px-4 pb-6 pt-12 text-smoke-50 lg:pb-12 lg:pt-24"
+  class="flex w-full justify-center bg-smoke-950 px-4 pb-12 pt-16 text-smoke-50 lg:pb-24 lg:pt-28"
 >
-  <div class="grid w-full max-w-xl gap-8 lg:grid-cols-1">
-    <div class="flex w-full flex-col items-center text-center">
-      <h2 class="text-2xl font-semibold text-garden-300 lg:text-5xl">
-        {t("contact.title")}
+  <div class="grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-smoke-300">
+        {t("cf.eyebrow")}
+      </p>
+      <h2 class="mt-3 font-serif text-5xl font-[350] leading-tight lg:text-7xl">
+        {t("cf.title")} <span class="text-garden-300">{t("cf.title.accent")}</span>
       </h2>
+      <p class="mt-6 max-w-xl text-lg text-smoke-300 lg:text-xl">{t("cf.text")}</p>
 
-      <ul class="flex w-full flex-col items-center">
-        <li
-          class="flex w-full items-center justify-center border-b border-smoke-400 px-2 py-4"
-        >
-          <a
-            href="https://wa.me/34633443103"
-            class="text-md mt-10 flex gap-2 transition-transform hover:scale-110"
-          >
-            <Whastapp class="size-8" /> 633 443 103
-          </a>
-        </li>
+      <p class="mt-10 text-smoke-400">{t("cf.label.wa")}</p>
+      <a href="https://wa.me/34633443103" target="_blank" rel="noopener" class="text-2xl font-medium hover:text-garden-300 lg:text-3xl">
+        +34 633 44 31 03
+      </a>
 
-        <li
-          class="flex w-full items-center justify-center border-b border-smoke-400 px-2 py-4"
-        >
-          <a
-            href="mailto:jardineria.lamediterrania@gmail.com"
-            class="text-md mt-2 flex gap-2 transition-transform hover:scale-110"
-          >
-            <Mail class="size-8" /> jardineria.lamediterrania@gmail.com
-          </a>
-        </li>
+      <p class="mt-6 text-smoke-400">{t("cf.label.mail")}</p>
+      <a href="mailto:jardineria.lamediterrania@gmail.com" class="break-all text-[1.05rem] font-medium hover:text-garden-300 sm:text-xl lg:text-3xl">
+        jardineria.lamediterrania@gmail.com
+      </a>
 
-        <li class="flex w-full items-center justify-center gap-4 px-2 py-4">
-          <a
-            href="https://www.instagram.com/jardinerialamediterrania"
-            target="_blank"
-            rel="nofollow"
-            class="text-md mt-2 flex gap-2 transition-transform hover:scale-110"
-          >
-            <Instagram class="size-8" />
-            <span class="sr-only">Instagram</span>
-          </a>
-          <a
-            href="https://www.tiktok.com/@jardineria.lamedi"
-            target="_blank"
-            rel="nofollow"
-            class="text-md mt-2 flex gap-2 transition-transform hover:scale-110"
-          >
-            <Tiktok class="size-8" />
-            <span class="sr-only">Tiktok</span>
-          </a>
-        </li>
-      </ul>
+      <div class="mt-8 flex gap-4">
+        <a href="https://www.instagram.com/jardinerialamediterrania" target="_blank" rel="nofollow" class="transition-transform hover:scale-110">
+          <Instagram class="size-8" /><span class="sr-only">Instagram</span>
+        </a>
+        <a href="https://www.tiktok.com/@jardineria.lamedi" target="_blank" rel="nofollow" class="transition-transform hover:scale-110">
+          <Tiktok class="size-8" /><span class="sr-only">TikTok</span>
+        </a>
+      </div>
     </div>
 
-    <!-- <form class="flex w-full flex-col items-start gap-4">
-      <label class="w-full">
-        <fieldset class="w-full rounded-xl border border-smoke-700 p-3">
-          <legend class="px-2 text-sm text-smoke-700">Nombre</legend>
-          <input
-            type="text"
-            class="w-full bg-transparent placeholder-smoke-700 outline-none"
-            placeholder="Ej. Carlos Garcia"
-            required
-          />
-        </fieldset>
+    <form id="cf" novalidate class="flex flex-col gap-6 rounded-[2rem] bg-garden-600 p-6 sm:p-10">
+      <label class="font-semibold">{t("cf.name")}
+        <input id="cf-name" autocomplete="name" placeholder={t("cf.name.ph")} class={field} />
       </label>
-
-      <div class="flex w-full flex-wrap gap-4">
-        <label class="w-full lg:grow lg:basis-0">
-          <fieldset class="w-full rounded-xl border border-smoke-700 p-3">
-            <legend class="px-2 text-sm text-smoke-700">Teléfono</legend>
-            <input
-              type="tel"
-              class="w-full bg-transparent placeholder-smoke-700 outline-none"
-              placeholder="Ej. 600 600 600"
-            />
-          </fieldset>
-        </label>
-
-        <label class="w-full lg:grow lg:basis-0">
-          <fieldset
-            class="w-full rounded-xl border border-smoke-700 p-3 lg:grow lg:basis-0"
-          >
-            <legend class="px-2 text-sm text-smoke-700">Email</legend>
-            <input
-              type="email"
-              class="w-full bg-transparent placeholder-smoke-700 outline-none"
-              placeholder="Ej. carlosg@gmail.com"
-              required
-            />
-          </fieldset>
-        </label>
+      <label class="font-semibold">{t("cf.contact")}
+        <input id="cf-contact" placeholder={t("cf.contact.ph")} class={field} />
+      </label>
+      <label class="font-semibold">{t("cf.message")}
+        <textarea id="cf-message" rows="6" placeholder={t("cf.message.ph")} class={`${field} resize-y`}></textarea>
+      </label>
+      <div>
+        <p class="font-semibold">{t("cf.via")}</p>
+        <div class="mt-2 grid grid-cols-2 gap-1 rounded-full bg-smoke-950 p-1.5">
+          <button type="submit" data-via="mail" class="rounded-full px-4 py-3 font-semibold text-smoke-50 transition hover:bg-smoke-900">{t("cf.mail")}</button>
+          <button type="submit" data-via="wa" class="rounded-full bg-[#25D366] px-4 py-3 font-semibold text-smoke-950 transition hover:brightness-105">{t("cf.wa")}</button>
+        </div>
       </div>
-
-      <label class="w-full">
-        <fieldset class="w-full rounded-xl border border-smoke-700 p-3">
-          <legend class="px-2 text-sm text-smoke-700">Servicio</legend>
-          <select
-            class="w-full bg-transparent placeholder-smoke-700 outline-none [&>option]:bg-smoke-950"
-            required
-          >
-            <option value="" disabled selected>Selecciona un servicio</option>
-            <option value="instalacion">Instalación</option>
-            <option value="diseño">Diseño</option>
-            <option value="limpieza">Limpieza</option>
-            <option value="poda">Poda</option>
-            <option value="mantenimiento">Mantenimiento</option>
-          </select>
-        </fieldset>
-      </label>
-
-      <label class="w-full">
-        <fieldset class="w-full rounded-xl border border-smoke-700 p-3">
-          <legend class="px-2 text-sm text-smoke-700">Ubicacion</legend>
-          <input
-            type="text"
-            class="w-full bg-transparent placeholder-smoke-700 outline-none"
-            placeholder="Ej. Vilanova i la Geltrú"
-            required
-          />
-        </fieldset>
-      </label>
-
-      <label class="w-full">
-        <fieldset class="w-full rounded-xl border border-smoke-700 p-3">
-          <legend class="px-2 text-sm text-smoke-700">Mensaje</legend>
-          <textarea
-            class="min-h-32 w-full resize-none bg-transparent placeholder-smoke-700 outline-none"
-            placeholder="Tu mensaje..."
-            required></textarea>
-        </fieldset>
-      </label>
-
-      <button
-        type="submit"
-        disabled
-        class="rounded-full bg-garden-600 px-12 py-3 font-medium text-smoke-50 shadow-lg transition-transform hover:scale-110 cursor-not-allowed"
-      >
-        Enviar
-      </button>
-    </form> -->
+      <p id="cf-err" role="status" class="-mt-2 min-h-6 text-sm font-semibold text-smoke-50"></p>
+    </form>
   </div>
 </section>
+
+<script define:vars={{ texts }}>
+  const WHATSAPP = "34633443103";
+  const EMAIL = "jardineria.lamediterrania@gmail.com";
+  const f = document.getElementById("cf");
+  const err = document.getElementById("cf-err");
+  const val = (id) => document.getElementById(id).value.trim();
+  let via = "wa";
+  f.querySelectorAll("[data-via]").forEach((b) => b.addEventListener("click", () => (via = b.dataset.via)));
+  f.querySelectorAll("input,textarea").forEach((i) => i.addEventListener("input", () => (err.textContent = "")));
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = val("cf-name"), contact = val("cf-contact"), message = val("cf-message");
+    if (!name || !contact || !message) { err.textContent = texts.err; return; }
+    const txt = [`${texts.hello} ${name}.`, "", message, "", `${texts.reach} ${contact}`, "", texts.thanks].join("\n");
+    const a = document.createElement("a");
+    if (via === "wa") {
+      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
+      a.target = "_blank"; a.rel = "noopener";
+      err.textContent = "";
+    } else {
+      a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.subject)}&body=${encodeURIComponent(txt)}`;
+      err.textContent = texts.mailnote;
+    }
+    document.body.append(a); a.click(); a.remove();
+  });
+</script>

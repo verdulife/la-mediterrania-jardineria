@@ -1,10 +1,10 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import ContactForm from "@/components/ContactForm.astro";
 import { getLang, useTranslations } from "@/i18n";
 const t = useTranslations(getLang(Astro.url));
 ---
 
+<!-- El bloque de contacto con el formulario sale justo debajo (pie de todas las páginas). -->
 <Layout title={t("cf.meta")} description={t("meta.description")}>
-  <ContactForm />
+  <div class="h-20 w-full bg-smoke-950 lg:h-24"></div>
 </Layout>
