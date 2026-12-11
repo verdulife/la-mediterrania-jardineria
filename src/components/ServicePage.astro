@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { getLang, localePath } from "@/i18n";
-import { getPosts } from "@/lib/blog";
+import { getPosts, type Post } from "@/lib/blog";
 import { order, relatedPosts, servicePages, type ServiceId } from "@/lib/servicePages";
 
 interface Props { id: ServiceId }
@@ -40,7 +40,7 @@ const L = {
 const published = await getPosts();
 const posts = relatedPosts[id]
   .map((slug) => published.find((p) => p.slug === slug))
-  .filter((p) => p !== undefined)
+  .filter((p): p is Post => p !== undefined)
   .slice(0, 3);
 const others = order.filter((o) => o !== id).map((o) => pages[o]);
 ---
