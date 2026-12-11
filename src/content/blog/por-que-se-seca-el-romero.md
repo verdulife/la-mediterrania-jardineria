@@ -4,7 +4,8 @@ description: "Las razones por las que un romero se seca de repente, cómo identi
 date: 2027-05-24T09:12:00+02:00
 keyword: "por qué se seca el romero"
 image: "/blog/por-que-se-seca-el-romero.jpg"
-imageAlt: "Mata de romero en un jardín"
+imageAlt: "Ramas de romero en un jardín soleado"
+imageCredit: "Foto: Pexels"
 ---
 
 El romero tiene fama de indestructible, y en el campo crece entre piedras sin que nadie lo riegue. Por eso sorprende tanto cuando en el jardín **se seca de repente**. Casi siempre hay una causa clara.

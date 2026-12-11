@@ -1,5 +1,64 @@
 ---
-import InProgress from "@/layouts/InProgress.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getPosts } from "@/lib/blog";
+
+const posts = await getPosts();
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Madrid",
+  });
 ---
 
-<InProgress />
+<Layout
+  title="Gardening blog | Jardineria La Mediterrània"
+  description="Gardening advice for Mediterranean gardens: pruning, watering, lawns and pests, from gardeners in Sitges, Garraf and Penedès. Articles in Spanish."
+>
+  <main class="flex w-full flex-col items-center px-4">
+    <section class="mt-40 w-full max-w-7xl lg:mt-48">
+      <p class="text-xl text-garden-800 lg:text-3xl">Blog</p>
+      <h1
+        class="mt-2 max-w-4xl font-serif text-5xl font-[350] text-garden-600 lg:text-7xl"
+      >
+        Gardening tips for your Mediterranean garden
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg font-medium">
+        We answer the questions we are asked most often: when to prune, how to
+        water, what to do when the lawn turns yellow. Our articles are written
+        in Spanish.
+      </p>
+    </section>
+
+    {
+      posts.length === 0 ? (
+        <p class="mt-16 w-full max-w-7xl text-lg font-medium">
+          Our first articles will be published here very soon.
+        </p>
+      ) : (
+        <ul class="mb-24 mt-16 grid w-full max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}`} hreflang="es" class="group flex h-full flex-col">
+                <img
+                  src={post.data.image}
+                  alt={post.data.imageAlt}
+                  loading="lazy"
+                  class="aspect-[4/3] w-full rounded-xl object-cover object-[center_30%] shadow-2xl shadow-black/40 transition-transform group-hover:scale-[1.02]"
+                />
+                <p class="mt-5 text-sm font-semibold text-garden-700">
+                  {formatDate(post.data.date)} · Spanish
+                </p>
+                <h2 lang="es" class="mt-2 text-2xl font-semibold group-hover:text-garden-700">
+                  {post.data.title}
+                </h2>
+                <p lang="es" class="mt-2 text-smoke-600">{post.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </main>
+</Layout>

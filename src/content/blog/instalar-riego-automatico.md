@@ -4,7 +4,8 @@ description: "Los factores que determinan el precio de un riego automático para
 date: 2027-07-26T09:12:00+02:00
 keyword: "instalar riego automático precio"
 image: "/blog/instalar-riego-automatico.jpg"
-imageAlt: "Jardín con riego automático"
+imageAlt: "Aspersor emergente regando el césped"
+imageCredit: "Foto: Pexels"
 ---
 
 Un **riego automático** bien diseñado ahorra agua, tiempo y disgustos: el jardín se riega solo, a la hora adecuada y con la cantidad justa. Pero cada jardín es distinto, y el precio de la instalación depende de varios factores. Te los explicamos.

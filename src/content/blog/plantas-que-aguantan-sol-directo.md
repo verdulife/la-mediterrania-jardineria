@@ -4,7 +4,8 @@ description: "Plantas de exterior que resisten pleno sol, calor y viento en terr
 date: 2027-04-26T09:12:00+02:00
 keyword: "plantas que aguantan sol directo"
 image: "/blog/plantas-que-aguantan-sol-directo.jpg"
-imageAlt: "Plantas mediterráneas a pleno sol"
+imageAlt: "Flores azules de plumbago"
+imageCredit: "Foto: Pexels"
 ---
 
 Terrazas orientadas al sur, jardines sin sombra, rincones junto a la piscina… En la costa, el sol de verano es implacable. Estas son plantas que **aguantan el sol directo** y siguen bonitas en julio y agosto.

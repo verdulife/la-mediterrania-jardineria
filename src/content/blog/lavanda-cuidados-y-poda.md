@@ -5,6 +5,7 @@ date: 2027-04-12T09:12:00+02:00
 keyword: "cómo podar la lavanda"
 image: "/blog/lavanda-cuidados-y-poda.jpg"
 imageAlt: "Lavanda en flor en un jardín"
+imageCredit: "Foto: Pexels"
 ---
 
 La lavanda es la reina del jardín mediterráneo: perfume, color y abejas con muy poca agua. Pero tiene un punto débil: si no se poda bien, **se vuelve leñosa, se abre por el centro** y en pocos años queda fea. Te explicamos cómo evitarlo.

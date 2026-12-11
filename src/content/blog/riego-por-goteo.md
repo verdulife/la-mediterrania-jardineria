@@ -4,7 +4,8 @@ description: "Por qué el riego por goteo ahorra agua, dónde conviene instalarl
 date: 2027-04-05T09:12:00+02:00
 keyword: "riego por goteo jardín"
 image: "/blog/riego-por-goteo.jpg"
-imageAlt: "Jardín con plantas regadas por goteo"
+imageAlt: "Planta joven regada con tubería de riego por goteo"
+imageCredit: "Foto: Pexels"
 ---
 
 El **riego por goteo** es la forma más eficiente de regar arbustos, setos, parterres y macetas. Lleva el agua justo a la raíz, gota a gota, y en un clima como el nuestro marca la diferencia en la factura y en la salud de las plantas.

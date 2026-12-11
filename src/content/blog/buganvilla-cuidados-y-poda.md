@@ -4,7 +4,8 @@ description: "Cómo cuidar y podar la buganvilla en clima mediterráneo: sol, ri
 date: 2027-07-05T09:12:00+02:00
 keyword: "cómo podar la buganvilla"
 image: "/blog/buganvilla-cuidados-y-poda.jpg"
-imageAlt: "Buganvilla en flor sobre un muro"
+imageAlt: "Buganvilla fucsia cubriendo un muro de piedra"
+imageCredit: "Foto: Pexels"
 ---
 
 La buganvilla es el color del verano mediterráneo: muros, pérgolas y fachadas cubiertos de fucsia, naranja o blanco. Es una planta muy agradecida, pero tiene sus manías. Te explicamos cómo cuidarla y podarla.

@@ -4,7 +4,8 @@ description: "Las causas más habituales de que un pino se seque en un jardín m
 date: 2027-07-19T09:12:00+02:00
 keyword: "por qué se secan los pinos"
 image: "/blog/por-que-se-secan-los-pinos.jpg"
-imageAlt: "Pinos en un jardín mediterráneo"
+imageAlt: "Copas de pinos piñoneros contra el cielo"
+imageCredit: "Foto: Pexels"
 ---
 
 Los pinos forman parte del paisaje de la costa, y en muchos jardines son los árboles más grandes y antiguos. Por eso preocupa tanto ver uno con la **copa amarillenta o rojiza**. Estas son las causas más habituales.

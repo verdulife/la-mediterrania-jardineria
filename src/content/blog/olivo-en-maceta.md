@@ -4,7 +4,8 @@ description: "Cómo cuidar un olivo en maceta: tamaño de la maceta, sustrato, r
 date: 2027-06-14T09:12:00+02:00
 keyword: "olivo en maceta cuidados"
 image: "/blog/olivo-en-maceta.jpg"
-imageAlt: "Olivo en una terraza mediterránea"
+imageAlt: "Dos olivos en maceta junto a una puerta"
+imageCredit: "Foto: Pexels"
 ---
 
 Un olivo en maceta aporta carácter mediterráneo a cualquier terraza o patio. Es un árbol muy resistente, pero en maceta **depende totalmente de nosotros**. Estos son sus cuidados básicos.

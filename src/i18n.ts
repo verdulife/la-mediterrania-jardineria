@@ -21,6 +21,8 @@ export function alternatePath(url: URL, target: Lang): string {
   let path = url.pathname.replace(/\/+$/, "") || "/";
   if (path === "/en") path = "/";
   else if (path.startsWith("/en/")) path = path.slice(3);
+  // Los artículos solo existen en español: en inglés se va a la lista del blog.
+  if (target === "en" && path.startsWith("/blog/")) path = "/blog";
   return localePath(target, path);
 }
 

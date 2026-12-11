@@ -4,7 +4,8 @@ description: "Ideas para diseñar un jardín pequeño o un patio con estilo medi
 date: 2027-05-17T09:12:00+02:00
 keyword: "ideas jardín pequeño mediterráneo"
 image: "/blog/jardin-pequeno-mediterraneo.jpg"
-imageAlt: "Rincón de jardín mediterráneo con camino de piedra y plantas"
+imageAlt: "Patio mediterráneo con camino de piedra, olivos y pérgola"
+imageCredit: "Foto: Pexels"
 ---
 
 Un jardín pequeño o un patio pueden convertirse en el rincón favorito de la casa. Con un buen diseño, unos pocos metros dan para mucho. Estas son nuestras ideas para un **jardín pequeño de estilo mediterráneo**.

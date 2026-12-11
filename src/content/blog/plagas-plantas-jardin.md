@@ -4,7 +4,8 @@ description: "Las plagas más comunes en los jardines mediterráneos, cómo dete
 date: 2027-05-10T09:12:00+02:00
 keyword: "plagas en plantas de jardín"
 image: "/blog/plagas-plantas-jardin.jpg"
-imageAlt: "Plantas de un jardín en primavera"
+imageAlt: "Mariquita comiendo pulgones en un tallo"
+imageCredit: "Foto: Pexels"
 ---
 
 En primavera, con el calor y los brotes tiernos, llegan también las **plagas**. Detectarlas a tiempo es la clave: una plaga controlada al principio se resuelve con un tratamiento suave; una plaga extendida puede dejar un seto o un árbol muy dañado.
