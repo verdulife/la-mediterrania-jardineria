@@ -14,7 +14,7 @@
     "@astrojs/check": "^0.5.10",
     "@astrojs/sitemap": "^3.2.1",
     "@astrojs/tailwind": "^5.1.0",
-    "@fontsource-variable/fraunces": "^5.0.21",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.0.21",
     "astro": "^4.6.3",
     "tailwindcss": "^3.4.3",

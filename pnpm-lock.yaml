@@ -17,9 +17,9 @@ importers:
       '@astrojs/tailwind':
         specifier: ^5.1.0
         version: 5.1.0(astro@4.6.4(@types/node@20.12.7)(typescript@5.4.5))(tailwindcss@3.4.3)
-      '@fontsource-variable/fraunces':
-        specifier: ^5.0.21
-        version: 5.0.21
+      '@fontsource-variable/newsreader':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/plus-jakarta-sans':
         specifier: ^5.0.21
         version: 5.0.21
@@ -357,8 +357,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/fraunces@5.0.21':
-    resolution: {integrity: sha512-/3gPfqgbsrS8RVx/xhxvBkU1r/5mf9PmqgJ9kidCaiXYgjqj30aYdVooJg7dQEsmhjg+6qIJ8D2/2mRy1gJctw==}
+  '@fontsource-variable/newsreader@5.3.1':
+    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
   '@fontsource-variable/plus-jakarta-sans@5.0.21':
     resolution: {integrity: sha512-VTQB+MnaYbjLNmfxQJ/Fc2rayLGlqTiZa6nZTpplS0lJF3XKcWPPItilGFMZW4lfwIiroo+FIfBewBOF3MrMPQ==}
@@ -2812,7 +2812,7 @@ snapshots:
   '@esbuild/win32-x64@0.20.2':
     optional: true
 
-  '@fontsource-variable/fraunces@5.0.21': {}
+  '@fontsource-variable/newsreader@5.3.1': {}
 
   '@fontsource-variable/plus-jakarta-sans@5.0.21': {}
 

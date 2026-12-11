@@ -6,7 +6,7 @@ export default {
 	theme: {
 		fontFamily: {
 			serif: [
-				"Fraunces Variable",
+				"Newsreader Variable",
 				...defaultTheme.fontFamily.serif,
 
 			],
