@@ -1,8 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { getLang, localePath } from "@/i18n";
-import { getPosts, type Post } from "@/lib/blog";
-import { order, relatedPosts, servicePages, type ServiceId } from "@/lib/servicePages";
+import { order, servicePages, type ServiceId } from "@/lib/servicePages";
 
 interface Props { id: ServiceId }
 const { id } = Astro.props;
@@ -15,10 +14,6 @@ const L = {
     eyebrow: "Servicios",
     quote: "Pedir presupuesto",
     includes: "Qué hacemos",
-    zones: "Dónde trabajamos",
-    zonesText: "Sitges, Vilafranca del Penedès, Sant Pere de Ribes, Cunit y alrededores, en el Garraf y el Penedès.",
-    blog: "Del blog",
-    blogNote: "",
     others: "Otros servicios",
     ctaTitle: "¿Te preparamos un presupuesto?",
     ctaText: "Cuéntanos qué necesita tu jardín. Es sin compromiso.",
@@ -27,21 +22,12 @@ const L = {
     eyebrow: "Services",
     quote: "Get a quote",
     includes: "What we do",
-    zones: "Where we work",
-    zonesText: "Sitges, Vilafranca del Penedès, Sant Pere de Ribes, Cunit and the surrounding area, in Garraf and Penedès.",
-    blog: "From our blog",
-    blogNote: " · Spanish",
     others: "Other services",
     ctaTitle: "Shall we prepare a quote?",
     ctaText: "Tell us what your garden needs. No obligation.",
   },
 }[lang];
 
-const published = await getPosts();
-const posts = relatedPosts[id]
-  .map((slug) => published.find((p) => p.slug === slug))
-  .filter((p): p is Post => p !== undefined)
-  .slice(0, 3);
 const others = order.filter((o) => o !== id).map((o) => pages[o]);
 ---
 
@@ -83,28 +69,6 @@ const others = order.filter((o) => o !== id).map((o) => pages[o]);
       </div>
       <a href="#contacto" class="mt-6 inline-block rounded-full bg-smoke-50 px-8 py-3 font-semibold text-smoke-950 transition-transform hover:scale-105 lg:mt-0">{L.quote}</a>
     </section>
-
-    <section class="mt-16 w-full max-w-7xl">
-      <h2 class="font-serif text-4xl font-[350] text-garden-600 lg:text-5xl">{L.zones}</h2>
-      <p class="mt-4 max-w-3xl text-lg font-medium">{L.zonesText}</p>
-    </section>
-
-    {posts.length > 0 && (
-      <section class="mt-16 w-full max-w-7xl">
-        <h2 class="font-serif text-4xl font-[350] text-garden-600 lg:text-5xl">{L.blog}</h2>
-        <ul class="mt-8 grid gap-8 md:grid-cols-3">
-          {posts.map((post) => (
-            <li>
-              <a href={`/blog/${post.slug}`} class="group flex h-full flex-col">
-                <img src={post.data.image} alt={post.data.imageAlt} loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover object-[center_30%] shadow-xl shadow-black/30 transition-transform group-hover:scale-[1.02]" />
-                <h3 lang="es" class="mt-4 text-xl font-semibold group-hover:text-garden-700">{post.data.title}</h3>
-                {L.blogNote && <p class="mt-1 text-sm font-semibold text-garden-700">{L.blogNote.replace(" · ", "")}</p>}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
 
     <section class="mb-24 mt-16 w-full max-w-7xl">
       <h2 class="font-serif text-4xl font-[350] text-garden-600 lg:text-5xl">{L.others}</h2>

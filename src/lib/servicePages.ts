@@ -12,15 +12,6 @@ type Page = {
   includes: Item[];
 };
 
-/** Artículos del blog relacionados (solo salen los ya publicados). */
-export const relatedPosts: Record<ServiceId, string[]> = {
-  mantenimiento: ["cuanto-cuesta-un-jardinero-al-mes", "cada-cuanto-cortar-cesped", "cuando-abonar-cesped", "jardin-en-vacaciones", "plagas-plantas-jardin"],
-  puesta: ["cesped-amarillo-en-invierno", "malas-hierbas-jardin", "cuando-podar-un-olivo", "cesped-amarillo-en-verano"],
-  cesped: ["cesped-amarillo-en-invierno", "cesped-natural-o-artificial", "cuando-plantar-cesped", "riego-automatico-errores", "riego-por-goteo", "instalar-riego-automatico"],
-  poda: ["cuando-podar-un-olivo", "procesionaria-del-pino", "podar-rosales", "seto-de-cipreses", "permiso-para-talar-un-arbol"],
-  paisajismo: ["plantas-mediterraneas-poca-agua", "jardin-mediterraneo-poca-agua", "jardin-pequeno-mediterraneo", "jardin-con-piscina-plantas", "cuando-podar-un-olivo"],
-};
-
 export const order: ServiceId[] = ["mantenimiento", "puesta", "cesped", "poda", "paisajismo"];
 
 const es: Record<ServiceId, Page> = {
@@ -28,7 +19,7 @@ const es: Record<ServiceId, Page> = {
     slug: "/mantenimiento-de-jardines",
     title: "Mantenimiento de jardines",
     meta: "Mantenimiento de jardines en Sitges, Vilafranca, Ribes y Cunit: poda, riego, abonado y control de plagas con Jardinería La Mediterrània.",
-    intro: "Nos encargamos de que tu jardín luzca impecable en cada temporada, gracias a nuestro servicio de mantenimiento de jardines completo. Ofrecemos una atención personalizada, adaptada a las necesidades específicas de tu jardín. Con nuestra atención al detalle y profesionalidad, tu jardín siempre estará en las mejores manos.",
+    intro: "Un jardín bonito no se mantiene solo: necesita cuidados a lo largo de todo el año. Con nuestro mantenimiento, tú solo tienes que disfrutarlo. Venimos de forma periódica y nos ocupamos de la poda, el césped, el riego, el abonado y el control de plagas, siguiendo un plan pensado para tu jardín y para lo que esperas de él.",
     images: ["/mantenimiento-de-jardines-1.jpg", "/mantenimiento-de-jardines-2.jpg"],
     includes: [
       { title: "Poda", text: "Setos, arbustos y árboles con la forma y el tamaño que necesitan en cada época." },
@@ -43,7 +34,7 @@ const es: Record<ServiceId, Page> = {
     slug: "/puesta-a-punto-de-jardines",
     title: "Puesta a punto de jardines",
     meta: "Puesta a punto de jardines en Sitges, Vilafranca, Ribes y Cunit: limpieza, poda y todo lo necesario para recuperar tu jardín.",
-    intro: "¿Se te ha ido el jardín de las manos? Nosotros realizamos la puesta a punto rápidamente. Nos encargamos de la limpieza, poda y todo lo necesario para realizar la puesta a punto de tu jardín, dejándolo impecable y listo para disfrutar. Con nuestro servicio profesional, tu espacio exterior recuperará su esplendor en poco tiempo, para que puedas aprovecharlo al máximo.",
+    intro: "A veces el jardín se queda un tiempo sin atender y, cuando te das cuenta, la vegetación ha crecido sin control. No pasa nada: para eso está la puesta a punto. Venimos, limpiamos, podamos y hacemos todo lo que haga falta para que vuelva a estar en orden. En poco tiempo tendrás otra vez un espacio exterior cuidado y listo para usar.",
     images: ["/puesta-a-punto-de-jardines-1.jpg", "/puesta-a-punto-de-jardines-2.jpg"],
     includes: [
       { title: "Limpieza", text: "Dejamos el jardín limpio y despejado." },
@@ -56,7 +47,7 @@ const es: Record<ServiceId, Page> = {
     slug: "/instalacion-de-cesped-y-riegos",
     title: "Instalación de césped y riegos",
     meta: "Instalación de césped natural y artificial y riego automático en Sitges, Vilafranca, Ribes y Cunit con Jardinería La Mediterrània.",
-    intro: "En Jardinería La Mediterrània nos especializamos en la instalación de césped de alta calidad, tanto artificial como natural, para transformar tu jardín en un espacio verde y atractivo. También ofrecemos sistemas de riego automáticos que optimizan el uso del agua y facilitan el mantenimiento. Nuestro equipo se encarga de todo el proceso, creando un jardín funcional y siempre fresco.",
+    intro: "¿Quieres un jardín verde sin complicarte? Te ayudamos a elegir entre césped natural y artificial según tu espacio y el uso que le vas a dar, y lo instalamos. Si además quieres olvidarte de regar a mano, montamos un sistema de riego automático que aprovecha mejor el agua. Nos ocupamos de todo, de principio a fin.",
     images: ["/instalacion-de-cesped-y-riegos-1.jpg", "/instalacion-de-cesped-y-riegos-2.jpg"],
     includes: [
       { title: "Césped natural", text: "Un césped verde y fresco para disfrutar del jardín." },
@@ -69,7 +60,7 @@ const es: Record<ServiceId, Page> = {
     slug: "/poda-y-limpieza-de-jardines",
     title: "Poda y limpieza",
     meta: "Poda, tala, limpieza y desbroce de parcelas en Sitges, Vilafranca, Ribes y Cunit con Jardinería La Mediterrània.",
-    intro: "Nos encargamos de la limpieza y desbroce de parcelas, preparando tu terreno para nuevos proyectos. Ya sea que necesites eliminar vegetación invasiva o realizar una tala, nuestro equipo especializado se asegura de que tu terreno quede limpio, seguro y listo para cualquier uso. Además, ofrecemos servicios de poda, garantizando que tus árboles y arbustos crezcan sanos, fuertes y con una forma perfecta. Utilizamos herramientas profesionales y técnicas avanzadas para cuidar cada detalle, siempre respetando la naturaleza de tus plantas.",
+    intro: "Una buena poda ayuda a que árboles y arbustos crezcan sanos y con buena forma. Y cuando una parcela se llena de maleza o de vegetación invasiva, hay que limpiarla para poder volver a usarla. Nos encargamos de las dos cosas: podamos, desbrozamos, talamos cuando hace falta y dejamos el terreno limpio y seguro, con herramientas profesionales y respetando tus plantas.",
     images: ["/poda-y-limpieza-de-jardines-1.jpg", "/poda-y-limpieza-de-jardines-2.jpg"],
     includes: [
       { title: "Limpieza y desbroce de parcelas", text: "Tu terreno limpio, seguro y listo para cualquier uso." },
@@ -82,7 +73,7 @@ const es: Record<ServiceId, Page> = {
     slug: "/paisajismo-y-construccion-de-jardines",
     title: "Paisajismo y construcción de jardines",
     meta: "Paisajismo y construcción de jardines a medida en Sitges, Vilafranca, Ribes y Cunit: diseño, planificación y ejecución.",
-    intro: "Ofrecemos servicios de paisajismo y construcción de jardines a medida, diseñados para reflejar tus gustos y sacar el máximo provecho de tu espacio exterior. Nos encargamos de todo el proceso, desde la planificación y el diseño hasta la ejecución, asegurando un resultado impecable, funcional y en armonía con el entorno.",
+    intro: "¿Tienes un espacio exterior y quieres convertirlo en el jardín que imaginas? Empezamos escuchando lo que te gusta y cómo quieres usarlo. A partir de ahí lo planificamos, lo diseñamos contigo y lo construimos. El resultado es un jardín hecho a tu medida, práctico y que encaja con su entorno.",
     images: ["/paisajismo.jpg", "/puesta-a-punto-de-jardines-2.jpg"],
     includes: [
       { title: "Planificación", text: "Escuchamos lo que quieres y estudiamos tu espacio." },
@@ -98,7 +89,7 @@ const en: Record<ServiceId, Page> = {
     slug: "/en/mantenimiento-de-jardines",
     title: "Garden maintenance",
     meta: "Garden maintenance in Sitges, Vilafranca, Ribes and Cunit: pruning, watering, fertilising and pest control by Jardinería La Mediterrània.",
-    intro: "We make sure your garden looks immaculate all year round with our complete garden maintenance service. We offer personalised care, tailored to the specific needs of your garden. With our attention to detail and professionalism, your garden will always be in the best hands.",
+    intro: "A beautiful garden doesn't look after itself: it needs care all year round. With our maintenance service, all you have to do is enjoy it. We visit regularly and take care of pruning, the lawn, watering, fertilising and pest control, following a plan designed for your garden and what you expect from it.",
     images: es.mantenimiento.images,
     includes: [
       { title: "Pruning", text: "Hedges, shrubs and trees kept at the shape and size they need in each season." },
@@ -113,7 +104,7 @@ const en: Record<ServiceId, Page> = {
     slug: "/en/puesta-a-punto-de-jardines",
     title: "Garden makeover",
     meta: "Garden makeovers in Sitges, Vilafranca, Ribes and Cunit: clean-up, pruning and everything your garden needs.",
-    intro: "Has your garden got out of hand? We'll get it back into shape quickly. We take care of the clean-up, the pruning and everything else your garden needs, leaving it immaculate and ready to enjoy. With our professional service, your outdoor space will regain its splendour in no time, so you can make the most of it.",
+    intro: "Sometimes a garden is left unattended for a while and, before you know it, everything has grown out of control. Don't worry: that's what a makeover is for. We come, clean up, prune and do whatever it takes to put it back in order. In no time you'll have a tidy outdoor space ready to use again.",
     images: es.puesta.images,
     includes: [
       { title: "Clean-up", text: "We leave your garden clean and clear." },
@@ -126,7 +117,7 @@ const en: Record<ServiceId, Page> = {
     slug: "/en/instalacion-de-cesped-y-riegos",
     title: "Lawn and irrigation installation",
     meta: "Natural and artificial lawn and automatic irrigation installation in Sitges, Vilafranca, Ribes and Cunit by Jardinería La Mediterrània.",
-    intro: "At Jardinería La Mediterrània, we specialise in installing high-quality lawns, both artificial and natural, to turn your garden into an attractive green space. We also offer automatic irrigation systems that make the most of every drop of water and make maintenance easier. Our team takes care of the whole process, creating a garden that is practical and always fresh.",
+    intro: "Want a green garden without the hassle? We help you choose between natural and artificial lawn depending on your space and how you'll use it, and we install it. And if you'd rather stop watering by hand, we set up an automatic irrigation system that makes better use of water. We take care of everything, from start to finish.",
     images: es.cesped.images,
     includes: [
       { title: "Natural lawn", text: "A fresh green lawn to enjoy your garden." },
@@ -139,7 +130,7 @@ const en: Record<ServiceId, Page> = {
     slug: "/en/poda-y-limpieza-de-jardines",
     title: "Pruning and clearing",
     meta: "Pruning, tree felling and land clearing in Sitges, Vilafranca, Ribes and Cunit by Jardinería La Mediterrània.",
-    intro: "We clear and brush-cut plots of land, preparing your ground for new projects. Whether you need to remove invasive vegetation or have a tree felled, our specialist team makes sure your land is left clean, safe and ready for any use. We also offer pruning services, so that your trees and shrubs grow healthy, strong and perfectly shaped. We use professional tools and advanced techniques to take care of every detail, always respecting the natural growth of your plants.",
+    intro: "Good pruning helps trees and shrubs grow healthy and well shaped. And when a plot fills up with weeds or invasive vegetation, it needs clearing before it can be used again. We do both: we prune, brush-cut, fell trees when needed and leave your land clean and safe, using professional tools and respecting your plants.",
     images: es.poda.images,
     includes: [
       { title: "Land clearing", text: "Your land left clean, safe and ready for any use." },
@@ -152,7 +143,7 @@ const en: Record<ServiceId, Page> = {
     slug: "/en/paisajismo-y-construccion-de-jardines",
     title: "Landscaping and garden construction",
     meta: "Bespoke landscaping and garden construction in Sitges, Vilafranca, Ribes and Cunit: planning, design and build.",
-    intro: "We offer bespoke landscaping and garden construction, designed to reflect your taste and make the most of your outdoor space. We take care of the whole process, from planning and design to construction, ensuring a result that is impeccable, practical and in harmony with its surroundings.",
+    intro: "Do you have an outdoor space you'd like to turn into the garden you imagine? We start by listening to what you like and how you want to use it. From there, we plan it, design it with you and build it. The result is a garden made to measure, practical and in keeping with its surroundings.",
     images: es.paisajismo.images,
     includes: [
       { title: "Planning", text: "We listen to what you want and study your space." },
