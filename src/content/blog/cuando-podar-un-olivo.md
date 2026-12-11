@@ -4,8 +4,8 @@ description: "El mejor momento para podar un olivo de jardín, cómo hacerlo pas
 date: 2026-12-10T09:12:00+01:00
 keyword: "cuándo podar un olivo"
 image: "/blog/cuando-podar-un-olivo.jpg"
-imageAlt: "Poda de un olivo: tronco recién podado"
-imageCredit: "Foto: Freepik"
+imageAlt: "Olivo centenario en un jardín mediterráneo con flores"
+imageCredit: "Foto: Pexels"
 ---
 
 El olivo es el árbol estrella de los jardines mediterráneos: aguanta el sol, la sequía y el viento del mar. Pero hay una pregunta que nos hacen cada invierno: **¿cuándo hay que podar un olivo?** La respuesta corta es **a finales del invierno, entre febrero y abril**, cuando ya no hay riesgo de heladas y antes de que el árbol florezca.

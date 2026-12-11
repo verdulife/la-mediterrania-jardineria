@@ -4,8 +4,8 @@ description: "¿Tu césped se ha vuelto amarillo con el frío? Te explicamos cu�
 date: 2026-12-10T09:11:00+01:00
 keyword: "césped amarillo en invierno"
 image: "/blog/cesped-amarillo-en-invierno.jpg"
-imageAlt: "Césped con escarcha en una mañana de invierno"
-imageCredit: "Foto: Freepik"
+imageAlt: "Césped verde y cuidado en un jardín mediterráneo"
+imageCredit: "Foto: Pexels"
 ---
 
 Llega el frío y el césped, que en verano estaba verde y espeso, empieza a ponerse amarillo o pajizo. Antes de preocuparte, hay que averiguar **por qué está amarillo**, porque a veces es lo más normal del mundo y otras es una señal de alarma.
