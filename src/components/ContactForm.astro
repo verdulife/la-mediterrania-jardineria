@@ -1,0 +1,94 @@
+---
+import { getLang, useTranslations } from "@/i18n";
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const services = ["cf.s1", "cf.s2", "cf.s3", "cf.s4", "cf.s5", "cf.s6"] as const;
+const texts = {
+  err: t("cf.err"),
+  mailnote: t("cf.mailnote"),
+  hello: t("cf.hello"),
+  from: t("cf.from"),
+  about: t("cf.about"),
+  reach: t("cf.reach"),
+  thanks: t("cf.thanks"),
+  subject: t("cf.subject"),
+};
+const field =
+  "mt-2 w-full rounded-xl border border-smoke-300 bg-white px-4 py-3 text-base font-normal outline-none transition focus:border-garden-600 focus:ring-2 focus:ring-garden-600/20";
+---
+
+<section class="flex w-full justify-center px-4 pb-20 pt-40 lg:pb-28 lg:pt-48">
+  <div class="grid w-full max-w-7xl gap-12 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <p class="text-xl text-garden-800 lg:text-3xl">{t("cf.eyebrow")}</p>
+      <h1 class="mt-2 font-serif text-5xl font-[350] text-garden-600 lg:text-7xl">
+        {t("cf.title")}
+      </h1>
+      <p class="mt-6 max-w-xl text-lg font-medium">{t("cf.text")}</p>
+      <ul class="mt-8 flex flex-col gap-3 text-lg font-semibold">
+        <li><a href="https://wa.me/34633443103" class="text-garden-700 hover:underline">WhatsApp · 633 443 103</a></li>
+        <li><a href="mailto:jardineria.lamediterrania@gmail.com" class="break-all text-garden-700 hover:underline">jardineria.lamediterrania@gmail.com</a></li>
+      </ul>
+    </div>
+
+    <form id="cf" novalidate class="flex flex-col gap-5 rounded-2xl bg-smoke-50 p-6 shadow-2xl shadow-black/10 lg:p-8">
+      <label class="font-semibold">{t("cf.name")}
+        <input id="cf-name" name="name" autocomplete="name" placeholder={t("cf.name.ph")} class={field} />
+      </label>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="font-semibold">{t("cf.contact")}
+          <input id="cf-contact" name="contact" autocomplete="tel" placeholder={t("cf.contact.ph")} class={field} />
+        </label>
+        <label class="font-semibold">{t("cf.town")}
+          <input id="cf-town" name="town" autocomplete="address-level2" placeholder={t("cf.town.ph")} class={field} />
+        </label>
+      </div>
+      <label class="font-semibold">{t("cf.service")}
+        <select id="cf-service" name="service" class={field}>
+          <option value="">{t("cf.service.pick")}</option>
+          {services.map((s) => <option>{t(s)}</option>)}
+        </select>
+      </label>
+      <label class="font-semibold">{t("cf.message")}
+        <textarea id="cf-message" name="message" rows="5" placeholder={t("cf.message.ph")} class={`${field} resize-y`}></textarea>
+      </label>
+      <div>
+        <p class="font-semibold">{t("cf.via")}</p>
+        <div class="mt-2 grid grid-cols-2 gap-3">
+          <button type="submit" data-via="wa" class="rounded-full bg-garden-600 px-6 py-3 font-semibold text-smoke-50 shadow-lg transition-transform hover:scale-105">{t("cf.wa")}</button>
+          <button type="submit" data-via="mail" class="rounded-full border-2 border-smoke-950 px-6 py-3 font-semibold transition-transform hover:scale-105">{t("cf.mail")}</button>
+        </div>
+      </div>
+      <p id="cf-err" role="status" class="min-h-6 text-sm font-semibold text-garden-800"></p>
+    </form>
+  </div>
+</section>
+
+<script define:vars={{ texts }}>
+  const WHATSAPP = "34633443103";
+  const EMAIL = "jardineria.lamediterrania@gmail.com";
+  const f = document.getElementById("cf");
+  const err = document.getElementById("cf-err");
+  const val = (id) => document.getElementById(id).value.trim();
+  let via = "wa";
+  f.querySelectorAll("[data-via]").forEach((b) => b.addEventListener("click", () => (via = b.dataset.via)));
+  f.querySelectorAll("input,textarea,select").forEach((i) => i.addEventListener("input", () => (err.textContent = "")));
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = val("cf-name"), contact = val("cf-contact"), town = val("cf-town"), service = val("cf-service"), message = val("cf-message");
+    if (!name || !contact || !message) { err.textContent = texts.err; return; }
+    const lines = [`${texts.hello} ${name}${town ? ` ${texts.from} ${town}` : ""}.`];
+    if (service) lines.push(`${texts.about} ${service}.`);
+    lines.push("", message, "", `${texts.reach} ${contact}`, "", texts.thanks);
+    const txt = lines.join("\n");
+    const a = document.createElement("a");
+    if (via === "wa") {
+      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
+      a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.subject)}&body=${encodeURIComponent(txt)}`;
+      err.textContent = texts.mailnote;
+    }
+    document.body.append(a); a.click(); a.remove();
+  });
+</script>

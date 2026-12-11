@@ -1,5 +1,10 @@
 ---
-import InProgress from "@/layouts/InProgress.astro";
+import Layout from "@/layouts/Layout.astro";
+import ContactForm from "@/components/ContactForm.astro";
+import { getLang, useTranslations } from "@/i18n";
+const t = useTranslations(getLang(Astro.url));
 ---
 
-<InProgress />
+<Layout title={t("cf.meta")} description={t("meta.description")}>
+  <ContactForm />
+</Layout>
