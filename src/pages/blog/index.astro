@@ -14,7 +14,6 @@ const posts = await getPosts();
     <BlogHero
       subtitle="Consejos de jardinería para tu jardín mediterráneo"
       text="Respondemos a las preguntas que más nos hacéis: cuándo podar, cómo regar, qué hacer cuando el césped amarillea o cuánto cuesta mantener un jardín."
-      images={posts.filter((p) => !p.data.imageVertical).slice(0, 3).map((p) => ({ src: p.data.image, alt: p.data.imageAlt }))}
     />
 
     {
