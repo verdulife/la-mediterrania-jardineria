@@ -11,6 +11,8 @@ const blog = defineCollection({
     image: z.string(),
     imageAlt: z.string(),
     imageCredit: z.string().optional(),
+    // Fotos verticales propias: se muestran sin recortar ni estirar.
+    imageVertical: z.boolean().optional(),
   }),
 });
 

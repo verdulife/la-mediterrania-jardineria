@@ -38,7 +38,7 @@ const posts = await getPosts();
                   src={post.data.image}
                   alt={post.data.imageAlt}
                   loading="lazy"
-                  class="aspect-[4/3] w-full rounded-xl object-cover shadow-2xl shadow-black/40 transition-transform group-hover:scale-[1.02]"
+                  class="aspect-[4/3] w-full rounded-xl object-cover object-[center_30%] shadow-2xl shadow-black/40 transition-transform group-hover:scale-[1.02]"
                 />
                 <p class="mt-5 text-sm font-semibold text-garden-700">
                   {formatDate(post.data.date)}
