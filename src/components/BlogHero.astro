@@ -1,0 +1,33 @@
+---
+interface Props {
+  subtitle: string;
+  text: string;
+  images: { src: string; alt: string }[];
+}
+const { subtitle, text, images } = Astro.props;
+const pics = images.slice(0, 3);
+---
+
+<section class="relative mt-32 w-full max-w-7xl overflow-hidden rounded-[2rem] bg-garden-600 text-smoke-50 lg:mt-40">
+  <svg aria-hidden="true" viewBox="0 0 200 200" class="pointer-events-none absolute -left-10 -top-10 size-64 text-garden-500/40 lg:size-96">
+    <path fill="currentColor" d="M100 10c40 30 60 70 50 120-5 25-25 45-50 60-25-15-45-35-50-60C40 80 60 40 100 10Zm0 25c-4 50-4 100 0 150 4-50 4-100 0-150Z" />
+  </svg>
+
+  <div class="relative grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:p-16">
+    <div>
+      <h1>
+        <span class="block font-serif text-[6.5rem] font-[350] leading-[0.85] tracking-tight sm:text-[9rem] lg:text-[12rem]">Blog</span>
+        <span class="mt-6 block font-serif text-3xl font-[350] leading-tight text-garden-100 lg:text-4xl">{subtitle}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-garden-50/90">{text}</p>
+    </div>
+
+    {pics.length > 0 && (
+      <div class="relative hidden h-[26rem] sm:block">
+        {pics[0] && <img src={pics[0].src} alt={pics[0].alt} class="absolute right-0 top-0 h-72 w-60 rotate-3 rounded-2xl object-cover shadow-2xl shadow-black/40" />}
+        {pics[1] && <img src={pics[1].src} alt={pics[1].alt} class="absolute bottom-0 left-4 h-60 w-52 -rotate-3 rounded-2xl object-cover shadow-2xl shadow-black/40 lg:left-0" />}
+        {pics[2] && <img src={pics[2].src} alt={pics[2].alt} class="absolute bottom-6 right-24 h-44 w-40 rotate-[-8deg] rounded-2xl border-4 border-garden-600 object-cover shadow-2xl shadow-black/40" />}
+      </div>
+    )}
+  </div>
+</section>

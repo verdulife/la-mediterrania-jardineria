@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { getPosts } from "@/lib/blog";
+import BlogHero from "@/components/BlogHero.astro";
 
 const posts = await getPosts();
 const formatDate = (date: Date) =>
@@ -17,19 +18,11 @@ const formatDate = (date: Date) =>
   description="Gardening advice for Mediterranean gardens: pruning, watering, lawns and pests, from gardeners in Sitges, Garraf and Penedès. Articles in Spanish."
 >
   <main class="flex w-full flex-col items-center px-4">
-    <section class="mt-40 w-full max-w-7xl lg:mt-48">
-      <p class="text-xl text-garden-800 lg:text-3xl">Blog</p>
-      <h1
-        class="mt-2 max-w-4xl font-serif text-5xl font-[350] text-garden-600 lg:text-7xl"
-      >
-        Gardening tips for your Mediterranean garden
-      </h1>
-      <p class="mt-6 max-w-3xl text-lg font-medium">
-        We answer the questions we are asked most often: when to prune, how to
-        water, what to do when the lawn turns yellow. Our articles are written
-        in Spanish.
-      </p>
-    </section>
+    <BlogHero
+      subtitle="Gardening tips for your Mediterranean garden"
+      text="We answer the questions we are asked most often: when to prune, how to water, what to do when the lawn turns yellow. Our articles are written in Spanish."
+      images={posts.filter((p) => !p.data.imageVertical).slice(0, 3).map((p) => ({ src: p.data.image, alt: p.data.imageAlt }))}
+    />
 
     {
       posts.length === 0 ? (
